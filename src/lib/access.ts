@@ -37,6 +37,7 @@ const ANY_STAFF_READ = [
 const PUBLIC_POST = [
   "/api/auth/admin-login",
   "/api/auth/customer-login",
+  "/api/auth/demo-login",
   "/api/auth/register",
   "/api/auth/logout",
   "/api/contact",

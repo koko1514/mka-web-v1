@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { isDemoMode } from "@/lib/demo";
 
 export const SESSION_COOKIE = "mka_session";
 const MAX_AGE = 60 * 60 * 8; // 8 jam
@@ -10,13 +11,12 @@ export type StaffRole =
   | "Production Head"
   | "Staff Admin";
 
-export type Session =
-  | { kind: "staff"; uid: number; role: StaffRole; exp: number }
-  | { kind: "customer"; uid: number; partnerId: number | null; exp: number };
+type NewSession = { uid: number; demo?: boolean } & (
+  | { kind: "staff"; role: StaffRole }
+  | { kind: "customer"; partnerId: number | null }
+);
 
-type NewSession =
-  | { kind: "staff"; uid: number; role: StaffRole }
-  | { kind: "customer"; uid: number; partnerId: number | null };
+export type Session = NewSession & { exp: number };
 
 // Web Crypto dipakai karena middleware berjalan di Edge runtime.
 const getKey = () => {
@@ -74,6 +74,8 @@ export const readSessionToken = async (
     const session = JSON.parse(
       new TextDecoder().decode(fromBase64Url(payload)),
     ) as Session;
+    // Sesi demo tidak berlaku lagi begitu mode demo dimatikan.
+    if (session.demo && !isDemoMode) return null;
     return session.exp > Date.now() / 1000 ? session : null;
   } catch {
     return null;

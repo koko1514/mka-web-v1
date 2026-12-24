@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import DemoLogin from "@/components/Fragments/DemoLogin";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -138,6 +139,8 @@ const CustomerLoginContent = () => {
               </p>
             </div>
           </div>
+
+          <DemoLogin />
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">

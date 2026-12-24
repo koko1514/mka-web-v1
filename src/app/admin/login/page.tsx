@@ -9,6 +9,7 @@ import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/Elements/Button";
 import AuthSidePanel from "@/components/Fragments/AuthSidePanel";
+import DemoLogin from "@/components/Fragments/DemoLogin";
 
 const Login = () => {
   const router = useRouter();
@@ -104,6 +105,8 @@ const Login = () => {
               Masukkan email dan password untuk melanjutkan.
             </p>
           </div>
+
+          <DemoLogin />
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="space-y-2">
