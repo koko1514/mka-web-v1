@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 import { Search, LayoutGrid, User, ChevronDown, LogOut } from "lucide-react";
 
 const DashboardHeader = () => {
@@ -26,16 +28,25 @@ const DashboardHeader = () => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("adminName");
     localStorage.removeItem("adminRole"); // Hapus role juga saat logout
-    router.push("/");
+    router.push("/admin/login");
   };
 
   return (
     <header className="h-14 bg-admin text-white flex items-center px-4 gap-4 shrink-0 border-b border-white/10 relative z-50">
       {/* Left Side */}
       <div className="flex items-center gap-3">
-        <span className="font-bold text-lg tracking-wide hidden md:block text-white">
-          CV Mandiri Kerja Abadi
-        </span>
+        <Link href="/" className="flex items-center gap-3 group transition-opacity hover:opacity-80">
+          <Image
+            src="/assets/LogoMKA.png"
+            alt="Logo CV Mandiri Kerja Abadi"
+            width={32}
+            height={32}
+            className="w-8 h-8 object-contain"
+          />
+          <span className="font-bold text-lg tracking-wide hidden md:block text-white">
+            CV Mandiri Kerja Abadi
+          </span>
+        </Link>
       </div>
 
       {/* Center - Search */}
@@ -84,11 +95,7 @@ const DashboardHeader = () => {
                   Akun Saya
                 </p>
               </div>
-              <button className="w-full flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors">
-                <User className="mr-2 h-4 w-4" />
-                <span>Profil</span>
-              </button>
-              <div className="h-px bg-slate-100 my-1" />
+              {/* <div className="h-px bg-slate-100 my-1" /> */}
               <button
                 onClick={handleLogout}
                 className="w-full flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"

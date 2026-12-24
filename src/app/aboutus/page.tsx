@@ -3,19 +3,20 @@ import { Button } from "@/components/Elements/Button";
 import Link from "next/link";
 import Image from "next/image";
 import TeamCard from "@/components/Fragments/TeamCard";
+import GSAPWrapper from "@/components/Fragments/GSAPWrapper";
 
 const AboutUs = () => {
   return (
-    <div className="font-lato w-full flex flex-col min-h-screen">
+    <GSAPWrapper>
       <Header title="About Us" />
 
       <section className="relative py-23">
         {/* Background */}
         <div className="absolute top-0 left-0 w-full h-full bg-bgsec clip-top-triangle-au z-10"></div>
 
-        <div className="relative w-8/10 md:w-7/10 mx-auto flex flex-col md:flex-row items-center gap-8 z-20">
+        <div className="relative container mx-auto px-6 flex flex-col md:flex-row items-center gap-8 z-20">
           {/* Text Content */}
-          <div className="w-full md:w-1/2 px-4 sm:px-6 md:px-0 md:pl-20">
+          <div className="w-full md:w-1/2 px-4 sm:px-6 md:px-0 md:pl-20 gsap-animate">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-5 text-black">
               Our History
             </h2>
@@ -42,7 +43,7 @@ const AboutUs = () => {
           </div>
 
           {/* Image */}
-          <div className="w-full md:w-1/2 flex justify-center mt-10 md:mt-0">
+          <div className="w-full md:w-1/2 flex justify-center mt-10 md:mt-0 gsap-animate">
             <Image
               src="/assets/Building.webp"
               alt="Building CV MKA"
@@ -57,7 +58,7 @@ const AboutUs = () => {
       <section className="bg-white py-20">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-8 px-6">
           {/* Left Image */}
-          <div className="w-full md:w-1/2 flex justify-center">
+          <div className="w-full md:w-1/2 flex justify-center gsap-animate">
             <Image
               src="/assets/gadget.png"
               alt=""
@@ -68,7 +69,7 @@ const AboutUs = () => {
           </div>
 
           {/* Right Content */}
-          <div className="w-full md:w-1/2">
+          <div className="w-full md:w-1/2 gsap-animate">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black">
               Explore New Possibilities
             </h2>
@@ -83,7 +84,7 @@ const AboutUs = () => {
               best solutions.
             </p>
             <Button asChild>
-              <Link href="/productservice">Find out more</Link>
+              <Link href="/productservices">Find out more</Link>
             </Button>
           </div>
         </div>
@@ -93,10 +94,10 @@ const AboutUs = () => {
         <div className="absolute top-0 left-0 w-full h-55  bg-white clip-top-left-triangle z-0"></div>
 
         <div className="relative container mx-auto px-6 z-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-10 gsap-animate">
             OUR PROFESSIONAL TEAM
           </h2>
-          <div className="md:grid md:grid-cols-2 md:gap-16">
+          <div className="md:grid md:grid-cols-2 md:gap-16 gsap-animate">
             <div className="mb-10 md:mb-0">
               <h3 className="text-2xl font-semibold mb-2">Meet our experts</h3>
               <p className="text-gray-500">
@@ -105,7 +106,7 @@ const AboutUs = () => {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-x-16 py-10">
+          <div className="grid md:grid-cols-2 gap-x-16 py-10 gsap-animate">
             <TeamCard />
           </div>
         </div>
@@ -114,7 +115,7 @@ const AboutUs = () => {
       <section className="relative w-full py-16 bg-white">
         <div className="absolute top-0 left-0 w-full h-50 bg-bgsec clip-top-left-triangle z-0"></div>
 
-        <div className="relative max-w-6xl mx-auto px-4 text-center z-10">
+        <div className="relative container mx-auto px-6 text-center z-10 gsap-animate">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Visit Our Workshop
           </h2>
@@ -137,7 +138,7 @@ const AboutUs = () => {
           </div>
         </div>
       </section>
-    </div>
+    </GSAPWrapper>
   );
 };
 

@@ -37,7 +37,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`font-lato fixed w-8/10 md:w-7/10 z-50 bg-white text-black px-4 py-2 rounded-full mt-4 flex items-center justify-between shadow-xl/30 left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-in-out h-14 ${
+      className={`font-lato fixed container mx-auto left-0 right-0 z-50 bg-white text-black px-2 py-2 rounded-full mt-4 flex items-center justify-between shadow-xl/30 transition-all duration-500 ease-in-out h-14 ${
         showNavbar
           ? "translate-y-0 opacity-100 blur-0"
           : "-translate-y-20 opacity-0 blur-md"
@@ -56,7 +56,7 @@ const Navbar = () => {
       </div>
 
       {/* Desktop Right Side */}
-      <div className="hidden md:flex items-center space-x-1 md:space-x-2 lg:space-x-4">
+      <div className="hidden md:flex items-center space-x-1 md:space-x-2 lg:space-x-2">
         <NavIcons />
         <Button asChild>
           <Link href="/contactus">Contact Us</Link>

@@ -25,11 +25,11 @@ const Partner = () => {
         <div className="pointer-events-none absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-white to-transparent z-10" />
 
         {/* Marquee */}
-        <Marquee pauseOnHover gradient={false} speed={40}>
+        <Marquee pauseOnHover gradient={false} speed={40} autoFill={true}>
           {logos.map((logo, index) => (
             <div
               key={index}
-              className="flex-shrink-0 px-10 sm:px-18 md:px-25 py-5 flex items-center justify-center"
+              className="flex-shrink-0 px-12 sm:px-20 md:px-32 py-5 flex items-center justify-center"
             >
               <Image
                 src={logo.src}

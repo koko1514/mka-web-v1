@@ -14,7 +14,7 @@ import {
   Cell,
 } from "recharts";
 import { CheckCircle2 } from "lucide-react";
-import { ChartData, PieData, Order } from "@/types/dashboard";
+import { ChartData, PieData, Order, RecentActivity } from "@/types/type";
 import { PIE_COLORS } from "@/lib/dashboard-data";
 
 interface OverviewChartsProps {
@@ -22,9 +22,16 @@ interface OverviewChartsProps {
   pieData: PieData[];
   percentage: number;
   orders: Order[];
+  recentActivities?: RecentActivity[];
 }
 
-const OverviewCharts = ({ chartData, pieData, percentage, orders }: OverviewChartsProps) => {
+const OverviewCharts = ({
+  chartData,
+  pieData,
+  percentage,
+  orders,
+  recentActivities = [],
+}: OverviewChartsProps) => {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 mb-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -41,9 +48,6 @@ const OverviewCharts = ({ chartData, pieData, percentage, orders }: OverviewChar
                   Perbandingan Target vs Aktual
                 </p>
               </div>
-              <button className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
-                Check Now
-              </button>
             </div>
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -83,8 +87,14 @@ const OverviewCharts = ({ chartData, pieData, percentage, orders }: OverviewChar
                         border: "none",
                         boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
                       }}
-                      formatter={(value: string | number | readonly (string | number)[] | undefined) =>
-                        `Rp ${Number(Array.isArray(value) ? value[0] : (value || 0)).toLocaleString("id-ID")}`
+                      formatter={(
+                        value:
+                          | string
+                          | number
+                          | readonly (string | number)[]
+                          | undefined,
+                      ) =>
+                        `Rp ${Number(Array.isArray(value) ? value[0] : value || 0).toLocaleString("id-ID")}`
                       }
                     />
                     <Legend
@@ -120,9 +130,7 @@ const OverviewCharts = ({ chartData, pieData, percentage, orders }: OverviewChar
             {/* Area Chart */}
             <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm h-64 flex flex-col">
               <div className="mb-4">
-                <h3 className="font-bold text-slate-800">
-                  Cashflow Trend
-                </h3>
+                <h3 className="font-bold text-slate-800">Cashflow Trend</h3>
                 <p className="text-xs text-slate-500">
                   Pertumbuhan nilai penjualan
                 </p>
@@ -196,9 +204,7 @@ const OverviewCharts = ({ chartData, pieData, percentage, orders }: OverviewChar
                       <p className="text-sm font-medium text-slate-800 line-clamp-1">
                         {item.customer_name}
                       </p>
-                      <p className="text-xs text-slate-500">
-                        {item.status}
-                      </p>
+                      <p className="text-xs text-slate-500">{item.status}</p>
                     </div>
                   </div>
                 ))}
@@ -246,38 +252,35 @@ const OverviewCharts = ({ chartData, pieData, percentage, orders }: OverviewChar
                 <span className="text-3xl font-bold text-slate-800">
                   {percentage}%
                 </span>
-                <span className="text-xs text-slate-500">
-                  Selesai
-                </span>
+                <span className="text-xs text-slate-500">Selesai</span>
               </div>
             </div>
 
             <div className="flex-1 space-y-4">
-              {[
-                { name: "Persiapan Material", done: percentage > 10 },
-                { name: "Perakitan Rangka", done: percentage > 30 },
-                { name: "Pengecatan Bodi", done: percentage > 60 },
-                {
-                  name: "Pemasangan Interior",
-                  done: percentage > 90,
-                },
-              ].map((task, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between border-b border-slate-100 pb-3 last:border-0"
-                >
-                  <div className="flex items-center gap-3">
-                    <CheckCircle2
-                      className={`w-4 h-4 ${task.done ? "text-emerald-500" : "text-slate-300"}`}
-                    />
-                    <span
-                      className={`text-sm ${task.done ? "text-slate-800" : "text-slate-500"}`}
-                    >
-                      {task.name}
-                    </span>
+              {recentActivities.length > 0 ? (
+                recentActivities.map((task, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between border-b border-slate-100 pb-3 last:border-0"
+                  >
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2
+                        className={`w-4 h-4 ${task.done ? "text-emerald-500" : "text-slate-300"}`}
+                      />
+                      <span
+                        className={`text-sm line-clamp-1 ${task.done ? "text-slate-800" : "text-slate-500"}`}
+                        title={task.product}
+                      >
+                        {task.name}: {task.product}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              ) : (
+                <p className="text-xs text-slate-400 italic text-center py-4">
+                  Tidak ada aktivitas produksi terbaru.
+                </p>
+              )}
             </div>
 
             <button className="w-full mt-6 bg-secondary text-white py-2.5 rounded-md text-sm font-medium hover:bg-secondary/90 transition-colors">

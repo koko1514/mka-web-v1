@@ -4,10 +4,11 @@ interface FormFieldProps {
   name: string;
   placeholder: string;
   textarea?: boolean;
+  defaultValue?: string;
 }
 
 const FormField = (props: FormFieldProps) => {
-  const { label, type = "text", name, placeholder, textarea = false } = props;
+  const { label, type = "text", name, placeholder, textarea = false, defaultValue } = props;
 
   return (
     <div className="mb-4">
@@ -15,13 +16,20 @@ const FormField = (props: FormFieldProps) => {
         htmlFor={name}
         className="block text-sm font-medium text-black mb-1"
       >
-        {label}
+        {label.endsWith(" *") ? (
+          <>
+            {label.replace(" *", "")} <span className="text-red-500">*</span>
+          </>
+        ) : (
+          label
+        )}
       </label>
       {textarea ? (
         <textarea
           id={name}
           name={name}
           placeholder={placeholder}
+          defaultValue={defaultValue}
           rows={5}
           className="w-full border border-gray-300 rounded-xl p-2 focus:ring-primary focus:border-primary"
         ></textarea>
@@ -31,6 +39,7 @@ const FormField = (props: FormFieldProps) => {
           id={name}
           name={name}
           placeholder={placeholder}
+          defaultValue={defaultValue}
           className="w-full border border-gray-300 rounded-xl p-2 focus:ring-primary focus:border-primary"
         />
       )}

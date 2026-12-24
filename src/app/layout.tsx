@@ -5,18 +5,27 @@ import "./globals.css";
 import Navbar from "@/components/Layouts/Navbar";
 import Footer from "@/components/Layouts/Footer";
 import { usePathname } from "next/navigation";
+import { Toaster } from "@/components/Fragments/Toaster";
 
-const disableNavFoot = [
+// Masukkan semua rute utama ERP Anda di sini
+const disableNavFootPaths = [
   "/login",
   "/register",
   "/dashboard",
+  "/sales",
+  "/inventory",
+  "/manufacture",
+  "/project",
+  "/accounting",
+  "/admin",
+  "/profile",
 ];
 
 const latoFont = Lato({
   variable: "--font-lato",
   subsets: ["latin"],
   weight: ["400", "700", "900"],
-}); 
+});
 
 export default function RootLayout({
   children,
@@ -24,6 +33,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+
+  // Ambil rute tanpa query string (usePathname sudah melakukan ini, tapi kita pastikan)
+  // Logika baru: Cek apakah URL saat ini sama dengan atau diawali dengan path di daftar (untuk slug/anaknya)
+  const hideNavFoot = pathname ? disableNavFootPaths.some((path) =>
+    pathname === path || pathname.startsWith(path + "/")
+  ) : false;
+
   return (
     <html lang="en">
       <head>
@@ -33,9 +49,11 @@ export default function RootLayout({
         className={`${latoFont.variable} antialiased`}
         suppressHydrationWarning
       >
-        {!disableNavFoot.includes(pathname) && <Navbar />}
+        <Toaster />
+        {/* Render Navbar & Footer hanya jika hideNavFoot bernilai false */}
+        {!hideNavFoot && <Navbar />}
         {children}
-        {!disableNavFoot.includes(pathname) && <Footer />}
+        {!hideNavFoot && <Footer />}
       </body>
     </html>
   );

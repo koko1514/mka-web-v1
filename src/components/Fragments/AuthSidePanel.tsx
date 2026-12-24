@@ -1,6 +1,7 @@
 import erpIllustration from "@/../public/assets/erp-side-illustration.jpg";
 
 import Image from "next/image";
+import Link from "next/link";
 
 const AuthSidePanel = () => {
   return (
@@ -16,7 +17,7 @@ const AuthSidePanel = () => {
 
       {/* Content */}
       <div className="relative z-10 flex flex-col justify-between p-12 w-full">
-        <div className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <Image
             src="/assets/LogoMKA.png"
             alt="Logo CV Mandiri Kerja Abadi"
@@ -27,7 +28,7 @@ const AuthSidePanel = () => {
           <span className="text-xl font-semibold text-white">
             CV Mandiri Kerja Abadi
           </span>
-        </div>
+        </Link>
 
         <div className="space-y-6">
           <h2 className="text-3xl font-bold text-white leading-tight">

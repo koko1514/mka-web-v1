@@ -26,6 +26,11 @@ export const executeOdoo = async (model, method, params) => {
   return new Promise((resolve, reject) => {
     odooInstance.execute_kw(model, method, params, function (err, value) {
       if (err) {
+        // Khusus Odoo 18: abaikan error marshal None karena biasanya aksi sudah berhasil dijalankan di server
+        if (err.message && err.message.includes("cannot marshal None")) {
+          console.warn(`Aksi ${method} pada ${model} mungkin berhasil meskipun ada error marshal None.`);
+          return resolve(true);
+        }
         console.error(`Gagal mengeksekusi ${method} pada ${model}:`, err);
         return reject(err);
       }

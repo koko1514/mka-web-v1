@@ -1,4 +1,4 @@
-import { Order } from "@/types/dashboard";
+import { Order } from "@/types/type";
 
 interface SalesTableProps {
   orders: Order[];

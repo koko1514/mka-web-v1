@@ -4,7 +4,7 @@ import Image from "next/image";
 const Logo = () => {
   return (
     <div className="">
-    <Link href="/" className="flex items-center space-x-2 ml-2">
+    <Link href="/" className="flex items-center space-x-2 ml-4">
       <Image
         src="/assets/LogoMKA.png"
         alt="Logo"

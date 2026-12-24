@@ -6,19 +6,20 @@ import Image from "next/image";
 import HomeCard from "@/components/Fragments/HomeCard";
 import Partner from "@/components/Fragments/Partner";
 import { ArrowRight } from "lucide-react";
+import GSAPWrapper from "@/components/Fragments/GSAPWrapper";
 
 const Home = () => {
   return (
-    <div className="font-lato w-full flex flex-col min-h-screen">
+    <GSAPWrapper>
       <Hero />
 
       <section className="py-10 relative bg-white overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full bg-bgsec clip-top-triangle z-10"></div>
 
         {/* Konten */}
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-16 sm:py-20 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-10 items-center z-20">
+        <div className="relative container mx-auto px-6 py-16 sm:py-20 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-10 items-center z-20">
           {/* Teks */}
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-left gsap-animate">
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-4 leading-snug">
               Reliable and durable bodywork that exceeds customer expectations
             </h2>
@@ -31,7 +32,7 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="relative w-fit mx-auto">
+          <div className="relative w-fit mx-auto gsap-animate">
             <Image
               src="/assets/truk1.png" // ganti dengan path gambar kamu
               alt="Truck"
@@ -45,11 +46,13 @@ const Home = () => {
         </div>
       </section>
 
-      <Statistic />
+      <div className="gsap-animate">
+        <Statistic />
+      </div>
 
       <section className="relative bg-white">
-        <div className="relative max-w-6xl mx-auto mb-0 px-6 py-25 pb-0 flex flex-col md:flex-row items-center z-10">
-          <div className="md:w-1/2">
+        <div className="relative container mx-auto mb-0 px-6 py-25 pb-0 flex flex-col md:flex-row items-center z-10">
+          <div className="md:w-1/2 gsap-animate">
             <h2 className="text-3xl md:text-4xl font-bold text-black mb-6">
               The Technology <br /> Behind Our Manufacturing
             </h2>
@@ -68,7 +71,7 @@ const Home = () => {
             </Button>
           </div>
 
-          <div className="w-full md:w-1/2 relative flex justify-center items-center">
+          <div className="w-full md:w-1/2 relative flex justify-center items-center gsap-animate">
             {/* Circle Background */}
             <div className="absolute bg-bgsec rounded-full z-0 w-85 h-85 mt-25 md:mt-0 md:w-96 md:h-96 lg:w-110 lg:h-110 md:ml-30"></div>
 
@@ -87,11 +90,11 @@ const Home = () => {
       <section className="relative bg-bgsec py-50 pb-10 overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-50 bg-white clip-top-left-triangle z-0"></div>
 
-        <div className="relative max-w-6xl mx-auto px-6 z-10">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12">
+        <div className="relative container mx-auto px-6 z-10">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12 gsap-animate">
             Competitive Advantage
           </h2>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3 gsap-animate">
             <HomeCard
               image="/assets/manekin.png"
               title="Uncompromising Build Quality"
@@ -114,7 +117,7 @@ const Home = () => {
       <section className="relative py-16 pb-25">
         <div className="absolute top-0 left-0 w-full h-50 bg-bgsec clip-top-left-triangle z-0"></div>
 
-        <div className="relative max-w-6xl mx-auto px-4 text-center z-10">
+        <div className="relative container mx-auto px-6 text-center z-10 gsap-animate">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
             Our trusted partners and industry references
           </h2>
@@ -132,7 +135,7 @@ const Home = () => {
           <Partner />
         </div>
       </section>
-    </div>
+    </GSAPWrapper>
   );
 };
 
