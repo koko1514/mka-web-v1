@@ -90,6 +90,6 @@ export async function GET() {
 
   } catch (error) {
     console.error("API Error Fetch Latest Products:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memuat produk" }, { status: 500 });
   }
 }

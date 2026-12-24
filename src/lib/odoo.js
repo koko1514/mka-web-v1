@@ -1,4 +1,13 @@
 import Odoo from "odoo-xmlrpc";
+import { DEMO_MESSAGE, isDemoMode } from "@/lib/demo";
+
+const READ_METHODS = [
+  "read",
+  "read_group",
+  "search",
+  "search_count",
+  "search_read",
+];
 
 const odoo = new Odoo({
   url: process.env.ODOO_URL,
@@ -8,20 +17,27 @@ const odoo = new Odoo({
   password: process.env.ODOO_PASSWORD,
 });
 
+let connection = null;
+
+// Login ke Odoo cukup sekali, lalu sambungannya dipakai ulang.
 export const connectOdoo = () => {
-  return new Promise((resolve, reject) => {
+  connection ??= new Promise((resolve, reject) => {
     odoo.connect(function (err) {
       if (err) {
+        connection = null;
         console.error("Gagal konek ke Odoo:", err);
         return reject(err);
       }
-      console.log("Berhasil konek ke Odoo!");
       resolve(odoo);
     });
   });
+  return connection;
 };
 
 export const executeOdoo = async (model, method, params) => {
+  if (isDemoMode && !READ_METHODS.includes(method)) {
+    throw new Error(DEMO_MESSAGE);
+  }
   const odooInstance = await connectOdoo();
   return new Promise((resolve, reject) => {
     odooInstance.execute_kw(model, method, params, function (err, value) {

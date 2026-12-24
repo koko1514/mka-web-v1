@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/session";
 import { executeOdoo } from "@/lib/odoo";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request, { params }) {
   try {
+    const session = await getSession(request);
+    if (session?.kind !== "customer" || !session.partnerId) {
+      return NextResponse.json({ error: "Akses ditolak" }, { status: 403 });
+    }
+
     const { id: rawId } = await params;
     const id = parseInt(rawId);
 
@@ -13,7 +19,13 @@ export async function GET(request, { params }) {
     }
 
     const records = await executeOdoo("sale.order", "search_read", [
-      [[["id", "=", id]]],
+      [
+        [
+          ["id", "=", id],
+          ["partner_id", "=", session.partnerId],
+          ["state", "in", ["sent", "sale", "done"]],
+        ],
+      ],
       {
         fields: [
           "name",
@@ -49,6 +61,6 @@ export async function GET(request, { params }) {
     return NextResponse.json(quotation);
   } catch (error) {
     console.error("API Error Customer Quotation Detail:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memuat data" }, { status: 500 });
   }
 }

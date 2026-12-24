@@ -1,21 +1,17 @@
 import { executeOdoo } from "@/lib/odoo";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request) {
   try {
-    const { searchParams } = new URL(request.url);
-    const partnerId = searchParams.get("partner_id");
-
-    if (!partnerId) {
-      return NextResponse.json(
-        { error: "Parameter partner_id dibutuhkan" },
-        { status: 400 }
-      );
+    const session = await getSession(request);
+    if (session?.kind !== "customer" || !session.partnerId) {
+      return NextResponse.json({ error: "Akses ditolak" }, { status: 403 });
     }
 
-    const pid = parseInt(partnerId);
+    const pid = session.partnerId;
 
     // 1. Fetch Quotations & Sales Orders (Urutan terbaru di atas)
     const allSales = await executeOdoo("sale.order", "search_read", [
@@ -159,6 +155,6 @@ export async function GET(request) {
     });
   } catch (error) {
     console.error("API Error Customer Profile:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memuat profil" }, { status: 500 });
   }
 }

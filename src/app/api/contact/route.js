@@ -1,14 +1,35 @@
 import { executeOdoo } from "@/lib/odoo";
 import { NextResponse } from "next/server";
+import { addNotification } from "@/lib/notifications";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
-    const body = await request.json();
-    const { name, email, subject, message, question } = body;
+    if (isRateLimited(request, "contact", 5)) {
+      return NextResponse.json(
+        { error: "Terlalu banyak pesan. Coba lagi dalam 10 menit." },
+        { status: 429 }
+      );
+    }
 
-    console.log("Menerima form kontak:", { name, email, subject, message, question });
+    const body = await request.json();
+    const text = (value) => String(value ?? "").trim().slice(0, 5000);
+    const name = text(body.name);
+    const email = text(body.email);
+    const subject = text(body.subject);
+    const message = text(body.message);
+    const question = text(body.question);
+
+    if (!name || !email) {
+      return NextResponse.json(
+        { error: "Nama dan email wajib diisi" },
+        { status: 400 }
+      );
+    }
+
+    addNotification({ name, email, subject, message: message || question });
 
     // Coba rekam di Odoo CRM Lead agar tersimpan di database ERP resmi
     try {

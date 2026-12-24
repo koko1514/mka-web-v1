@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Users, Loader2, Search, Mail, Shield, Activity } from "lucide-react";
 import { Input } from "@/components/Elements/Input";
@@ -59,6 +60,12 @@ const UserManagement = () => {
           <p className="text-sm text-slate-500 mt-1">
             Kelola akses dan lihat daftar pengguna sistem
           </p>
+          <Link
+            href="/admin/register"
+            className="mt-2 inline-block text-sm font-semibold text-primary hover:underline"
+          >
+            Tambah admin
+          </Link>
         </div>
         
         {/* Search Input */}

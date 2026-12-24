@@ -24,7 +24,8 @@ const DashboardHeader = () => {
   }, []);
 
   // --- FUNGSI LOGOUT ---
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => null);
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("adminName");
     localStorage.removeItem("adminRole"); // Hapus role juga saat logout

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import Image from "next/image";
 import { Input } from "@/components/Elements/Input";
 import { Label } from "@/components/Elements/Label";
@@ -162,19 +161,6 @@ const Login = () => {
             </Button>
           </form>
 
-          <div className="space-y-4 pt-6">
-            <p className="text-center text-sm text-slate-500">
-              Belum punya akun?{" "}
-              <Link
-                href="/admin/register"
-                className="font-medium text-primary hover:underline"
-              >
-                Daftar di sini
-              </Link>
-            </p>
-
-            
-          </div>
         </div>
       </div>
     </div>

@@ -1,12 +1,24 @@
 import { executeOdoo } from "@/lib/odoo";
 import { NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export async function POST(request) {
   try {
+    if (isRateLimited(request, "register", 5)) {
+      return NextResponse.json(
+        { error: "Terlalu banyak pendaftaran. Coba lagi dalam 10 menit." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const { name, email, password } = body;
 
-    if (!name || !email || !password) {
+    if (
+      [name, email, password].some(
+        (value) => typeof value !== "string" || !value.trim() || value.length > 200
+      )
+    ) {
       return NextResponse.json(
         { error: "Nama, email, dan password wajib diisi" },
         { status: 400 }
@@ -77,7 +89,7 @@ export async function POST(request) {
     } catch (odooError) {
       console.error("Odoo error details:", odooError);
       return NextResponse.json(
-        { error: `Kesalahan Odoo: ${odooError.message || "Gagal memproses data"}` },
+        { error: "Gagal memproses pendaftaran" },
         { status: 500 }
       );
     }

@@ -77,7 +77,7 @@ const CustomerLoginContent = () => {
         }
         
         toast({ title: "Login Berhasil!" });
-        router.push(redirect || "/");
+        router.push(redirect && /^\/(?![/\\])/.test(redirect) ? redirect : "/");
       } else {
         setErrors({
           email: "Periksa kembali email Anda",

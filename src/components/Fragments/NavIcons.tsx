@@ -70,6 +70,7 @@ const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
             )}
             <button 
               onClick={() => {
+                fetch("/api/auth/logout", { method: "POST" }).catch(() => null);
                 setIsLoggedIn(false);
                 setUserName("");
                 setIsDropdownOpen(false);
@@ -78,6 +79,7 @@ const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
                 localStorage.removeItem("userRole");
                 localStorage.removeItem("adminName");
                 localStorage.removeItem("adminRole");
+                localStorage.removeItem("partnerId");
               }}
               className="w-full text-left block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 transition-colors"
             >

@@ -1,12 +1,44 @@
 import Odoo from "odoo-xmlrpc";
 import { NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rate-limit";
+import {
+  SESSION_COOKIE,
+  createSessionToken,
+  sessionCookieOptions,
+} from "@/lib/session";
+
+const loginResponse = async (data) => {
+  const response = NextResponse.json({ success: true, ...data, role: "Customer" });
+  response.cookies.set(
+    SESSION_COOKIE,
+    await createSessionToken({
+      kind: "customer",
+      uid: data.uid,
+      partnerId: data.partnerId,
+    }),
+    sessionCookieOptions,
+  );
+  return response;
+};
 
 export async function POST(request) {
   try {
+    if (isRateLimited(request, "customer-login", 10)) {
+      return NextResponse.json(
+        { error: "Terlalu banyak percobaan. Coba lagi dalam 10 menit." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const { email, password } = body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email ||
+      !password
+    ) {
       return NextResponse.json(
         { error: "Email dan password wajib diisi" },
         { status: 400 }
@@ -22,7 +54,7 @@ export async function POST(request) {
       password: password,
     });
 
-    return new Promise((resolve) => {
+    return await new Promise((resolve, reject) => {
       // Coba koneksi untuk verifikasi kredensial
       odoo.connect(function (err, uid) {
         if (err || !uid) {
@@ -65,31 +97,23 @@ export async function POST(request) {
                     userCompany = pValue[0].parent_id ? pValue[0].parent_id[1] : "";
                   }
 
-                  return resolve(
-                    NextResponse.json({
-                      success: true,
-                      uid: uid,
-                      userName: userName,
-                      userEmail: userEmail,
-                      userPhone: userPhone,
-                      userCompany: userCompany,
-                      partnerId: partnerId,
-                      role: "Customer",
-                    })
-                  );
+                  return loginResponse({
+                    uid,
+                    userName,
+                    userEmail,
+                    userPhone,
+                    userCompany,
+                    partnerId,
+                  }).then(resolve, reject);
                 }
               );
             } else {
-              return resolve(
-                NextResponse.json({
-                  success: true,
-                  uid: uid,
-                  userName: userName,
-                  userEmail: userEmail,
-                  partnerId: null,
-                  role: "Customer",
-                })
-              );
+              return loginResponse({
+                uid,
+                userName,
+                userEmail,
+                partnerId: null,
+              }).then(resolve, reject);
             }
           }
         );

@@ -43,7 +43,7 @@ export default function ProfilePage() {
     }
 
     if (partnerId) {
-      fetch(`/api/customer/profile?partner_id=${partnerId}`, { cache: "no-store" })
+      fetch("/api/customer/profile", { cache: "no-store" })
         .then((res) => res.json())
         .then((data) => {
           if (!data.error) {

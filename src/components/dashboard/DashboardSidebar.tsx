@@ -9,6 +9,8 @@
   Users,
 } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
+import { ROLE_MODULES } from "@/lib/access";
+import type { StaffRole } from "@/lib/session";
 
 interface SidebarProps {
   active: string;
@@ -36,13 +38,9 @@ const DashboardSidebar = ({ active, setActive }: SidebarProps) => {
   }, []);
 
   // Filter menuItems berdasarkan role
-  const filteredMenuItems = menuItems.filter((item) => {
-    if (role === "Super Admin") return true;
-    if (role === "Sales Representative" && item.title === "Sales") return true;
-    if (role === "Inventory Manager" && item.title === "Inventory Management") return true;
-    if (role === "Production Head" && item.title === "Manufacture") return true;
-    return false;
-  });
+  const filteredMenuItems = menuItems.filter((item) =>
+    ROLE_MODULES[role as StaffRole]?.includes(item.title),
+  );
 
   const handleItemClick = (title: string) => {
     setActive(title);

@@ -1,10 +1,16 @@
 import { executeOdoo } from "@/lib/odoo";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request, { params }) {
   try {
+    const session = await getSession(request);
+    if (session?.kind !== "customer" || !session.partnerId) {
+      return NextResponse.json({ error: "Akses ditolak" }, { status: 403 });
+    }
+
     const { id: rawId } = await params;
     const id = parseInt(rawId);
 
@@ -14,7 +20,14 @@ export async function GET(request, { params }) {
 
     // Ambil data Invoice
     const invoices = await executeOdoo("account.move", "search_read", [
-      [[["id", "=", id], ["move_type", "=", "out_invoice"]]],
+      [
+        [
+          ["id", "=", id],
+          ["partner_id", "=", session.partnerId],
+          ["move_type", "=", "out_invoice"],
+          ["state", "=", "posted"],
+        ],
+      ],
       {
         fields: [
           "name",
@@ -50,6 +63,6 @@ export async function GET(request, { params }) {
     return NextResponse.json(invoice);
   } catch (error) {
     console.error("API Error Customer Invoice Detail:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memuat data" }, { status: 500 });
   }
 }

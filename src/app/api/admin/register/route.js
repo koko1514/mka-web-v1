@@ -1,5 +1,6 @@
 import { executeOdoo } from "@/lib/odoo";
 import { NextResponse } from "next/server";
+import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
@@ -15,9 +16,14 @@ const ROLE_GROUPS = {
 };
 
 export async function POST(request) {
+  const session = await getSession(request);
+  if (session?.kind !== "staff" || session.role !== "Super Admin") {
+    return NextResponse.json({ error: "Akses ditolak" }, { status: 403 });
+  }
+
   try {
     const body = await request.json();
-    const { adminName, email, role, password, adminAccessCode } = body;
+    const { adminName, email, role, password } = body;
 
     // 1. Validasi Sederhana
     if (!adminName || !email || !role || !password) {
@@ -107,7 +113,7 @@ export async function POST(request) {
   } catch (error) {
     console.error("Register Error Odoo:", error);
     return NextResponse.json(
-      { error: error.message || "Gagal mendaftarkan user ke Odoo." },
+      { error: "Gagal mendaftarkan user ke Odoo." },
       { status: 500 }
     );
   }

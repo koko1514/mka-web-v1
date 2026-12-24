@@ -6,6 +6,7 @@ import Navbar from "@/components/Layouts/Navbar";
 import Footer from "@/components/Layouts/Footer";
 import { usePathname } from "next/navigation";
 import { Toaster } from "@/components/Fragments/Toaster";
+import DemoBanner from "@/components/Elements/DemoBanner";
 
 // Masukkan semua rute utama ERP Anda di sini
 const disableNavFootPaths = [
@@ -50,6 +51,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <Toaster />
+        <DemoBanner />
         {/* Render Navbar & Footer hanya jika hideNavFoot bernilai false */}
         {!hideNavFoot && <Navbar />}
         {children}

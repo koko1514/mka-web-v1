@@ -61,21 +61,6 @@ const ContactFormContent = () => {
 
       if (response.ok) {
         setStatus("success");
-        // Trigger Admin Notification
-        try {
-          await fetch("/api/admin/notifications", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              name: data.name,
-              email: data.email,
-              subject: data.subject,
-              message: data.question,
-            }),
-          });
-        } catch (notifErr) {
-          console.warn("Failed to trigger admin notification:", notifErr);
-        }
       } else {
         setStatus("error");
       }

@@ -25,14 +25,14 @@ export async function GET(request, { params }) {
     return NextResponse.json(products[0]);
   } catch (error) {
     console.error("API Error Fetch Single Product:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memproses produk" }, { status: 500 });
   }
 }
 
 // UPDATE (U)
 export async function PATCH(request, { params }) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const body = await request.json(); // Data baru dari form
 
     // Odoo menggunakan method 'write' untuk Update
@@ -44,14 +44,14 @@ export async function PATCH(request, { params }) {
       message: "Data berhasil diperbarui",
     });
   } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memproses produk" }, { status: 500 });
   }
 }
 
 // DELETE (D)
 export async function DELETE(request, { params }) {
   try {
-    const { id } = params;
+    const { id } = await params;
 
     // Odoo menggunakan method 'unlink' untuk Delete
     // Argumen: [[id]]
@@ -62,6 +62,6 @@ export async function DELETE(request, { params }) {
       message: "Data berhasil dihapus",
     });
   } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: "Gagal memproses produk" }, { status: 500 });
   }
 }

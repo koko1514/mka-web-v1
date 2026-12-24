@@ -11,14 +11,10 @@ import { Loader2, ChevronDown } from "lucide-react";
 import AuthSidePanel from "@/components/Fragments/AuthSidePanel";
 import { useToast } from "@/hooks/use-toast";
 
-// Kode akses statis
-const STATIC_ADMIN_CODE = "ERP-SUPER-2026";
-
 interface FormData {
   adminName: string;
   email: string;
   role: string; // Sudah ada
-  adminAccessCode: string;
   password: string;
   confirmPassword: string;
 }
@@ -27,7 +23,6 @@ interface FormErrors {
   adminName?: string;
   email?: string;
   role?: string;
-  adminAccessCode?: string;
   password?: string;
   confirmPassword?: string;
 }
@@ -40,7 +35,6 @@ const Register = () => {
     adminName: "",
     email: "",
     role: "Staff Admin", // Default Role
-    adminAccessCode: "",
     password: "",
     confirmPassword: "",
   });
@@ -57,13 +51,6 @@ const Register = () => {
     if (!form.role.trim()) e.role = "Jabatan wajib dipilih";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       e.email = "Format email tidak valid";
-
-    // VALIDASI KODE AKSES STATIS
-    if (!form.adminAccessCode.trim()) {
-      e.adminAccessCode = "Access code diperlukan";
-    } else if (form.adminAccessCode !== STATIC_ADMIN_CODE) {
-      e.adminAccessCode = "Access code salah! Hubungi Super Admin.";
-    }
 
     if (!form.password) e.password = "Password wajib diisi";
     else if (form.password.length < 6)
@@ -92,7 +79,6 @@ const Register = () => {
           email: form.email,
           role: form.role,
           password: form.password,
-          adminAccessCode: form.adminAccessCode,
         }),
       });
 
@@ -101,10 +87,10 @@ const Register = () => {
       if (response.ok) {
         toast({
           title: "Registrasi Berhasil!",
-          description: "Akun Admin telah didaftarkan ke Odoo. Silakan login.",
+          description: "Akun Admin telah didaftarkan ke Odoo.",
           className: "bg-emerald-50 border-emerald-200 text-emerald-800",
         });
-        router.push("/admin/login");
+        router.push("/admin/dashboard");
       } else {
         toast({
           title: "Registrasi Gagal",
@@ -239,27 +225,6 @@ const Register = () => {
               )}
             </div>
 
-            {/* Admin Access Code */}
-            <div className="space-y-2">
-              <Label htmlFor="adminAccessCode">Admin Access Code</Label>
-              <Input
-                id="adminAccessCode"
-                placeholder="Masukkan kode otoritas"
-                value={form.adminAccessCode}
-                onChange={(e) => update("adminAccessCode", e.target.value)}
-                className={
-                  errors.adminAccessCode
-                    ? "border-red-500 focus-visible:ring-red-500"
-                    : ""
-                }
-              />
-              {errors.adminAccessCode && (
-                <p className="text-xs text-red-500 font-medium">
-                  {errors.adminAccessCode}
-                </p>
-              )}
-            </div>
-
             {/* Password */}
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
@@ -323,12 +288,11 @@ const Register = () => {
           </form>
 
           <p className="text-center text-sm text-muted-foreground">
-            Sudah memiliki akun admin?{" "}
             <Link
-              href="/admin/login"
+              href="/admin/dashboard"
               className="font-semibold text-primary hover:underline"
             >
-              Login Admin
+              Kembali ke dashboard
             </Link>
           </p>
         </div>
