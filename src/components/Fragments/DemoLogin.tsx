@@ -18,15 +18,20 @@ const STORED_KEYS = [
   "partnerId",
 ];
 
-const DemoLogin = () => {
+type DemoLoginProps = {
+  as: DemoAccount;
+  redirectTo: string;
+};
+
+const DemoLogin = ({ as, redirectTo }: DemoLoginProps) => {
   const router = useRouter();
-  const [loading, setLoading] = useState<DemoAccount | null>(null);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   if (!isDemoMode) return null;
 
-  const enter = async (as: DemoAccount) => {
-    setLoading(as);
+  const enter = async () => {
+    setLoading(true);
     setError("");
     try {
       const response = await fetch("/api/auth/demo-login", {
@@ -42,21 +47,20 @@ const DemoLogin = () => {
       if (as === "admin") {
         localStorage.setItem("adminName", data.name);
         localStorage.setItem("adminRole", data.role);
-        router.push("/admin/dashboard");
       } else {
         localStorage.setItem("userName", data.name);
         localStorage.setItem("userRole", data.role);
         // Halaman profil memakai ini hanya sebagai tanda sudah login.
         localStorage.setItem("partnerId", "demo");
-        router.push("/profile");
       }
+      router.push(redirectTo);
     } catch (err) {
       setError(
         err instanceof Error && err.message
           ? err.message
           : "Demo sedang tidak bisa dibuka",
       );
-      setLoading(null);
+      setLoading(false);
     }
   };
 
@@ -65,25 +69,18 @@ const DemoLogin = () => {
       <p className="text-sm text-slate-600">
         Coba langsung tanpa email dan password.
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Button
-          type="button"
-          className="h-11 text-admin"
-          disabled={loading !== null}
-          onClick={() => enter("admin")}
-        >
-          {loading === "admin" ? "Membuka..." : "Coba sebagai admin"}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11"
-          disabled={loading !== null}
-          onClick={() => enter("customer")}
-        >
-          {loading === "customer" ? "Membuka..." : "Coba sebagai pelanggan"}
-        </Button>
-      </div>
+      <Button
+        type="button"
+        className="h-11 w-full text-admin"
+        disabled={loading}
+        onClick={enter}
+      >
+        {loading
+          ? "Membuka..."
+          : as === "admin"
+            ? "Masuk sebagai admin"
+            : "Masuk sebagai pelanggan"}
+      </Button>
       {error && (
         <p role="alert" className="text-sm text-red-600">
           {error}

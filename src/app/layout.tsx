@@ -47,7 +47,7 @@ export default function RootLayout({
         <link rel="icon" href="/assets/LogoMKA.svg" />
       </head>
       <body
-        className={`${latoFont.variable} antialiased`}
+        className={`${latoFont.variable} bg-white antialiased`}
         suppressHydrationWarning
       >
         <Toaster />

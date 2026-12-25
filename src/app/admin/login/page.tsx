@@ -104,13 +104,13 @@ const Login = () => {
             </h1>
             <p className="mt-2 text-muted-foreground">
               {isDemoMode
-                ? "Pilih cara mencoba demo ini."
+                ? "Di demo ini Anda bisa langsung masuk."
                 : "Masukkan email dan password untuk melanjutkan."}
             </p>
           </div>
 
           {isDemoMode ? (
-            <DemoLogin />
+            <DemoLogin as="admin" redirectTo="/admin/dashboard" />
           ) : (
             <>
               <form onSubmit={handleSubmit} className="space-y-5">

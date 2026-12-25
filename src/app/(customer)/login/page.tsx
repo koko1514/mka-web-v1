@@ -17,6 +17,8 @@ const CustomerLoginContent = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect");
+  const redirectTo =
+    redirect && /^\/(?![/\\])/.test(redirect) ? redirect : "/";
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState("");
@@ -79,7 +81,7 @@ const CustomerLoginContent = () => {
         }
         
         toast({ title: "Login Berhasil!" });
-        router.push(redirect && /^\/(?![/\\])/.test(redirect) ? redirect : "/");
+        router.push(redirectTo);
       } else {
         setErrors({
           email: "Periksa kembali email Anda",
@@ -142,7 +144,7 @@ const CustomerLoginContent = () => {
           </div>
 
           {isDemoMode ? (
-            <DemoLogin />
+            <DemoLogin as="customer" redirectTo={redirectTo} />
           ) : (
             <>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -195,33 +197,35 @@ const CustomerLoginContent = () => {
                   )}
                 </Button>
               </form>
-
-              <div className="mt-12 space-y-8">
-                <p className="text-center text-sm font-medium text-slate-500">
-                  Belum terdaftar?{" "}
-                  <Link
-                    href="/register"
-                    className="font-black text-secondary hover:underline ml-1"
-                  >
-                    Buat Akun Gratis
-                  </Link>
-                </p>
-
-                <div className="relative">
-                  <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-100"></div></div>
-                  <div className="relative flex justify-center text-[10px] uppercase"><span className="bg-white px-4 text-slate-300 font-black tracking-[0.3em]">Administrative Access Only</span></div>
-                </div>
-
-                <button 
-                  onClick={() => setShowPinModal(true)}
-                  className="flex items-center justify-center gap-3 w-full py-4 rounded-[1.25rem] border-2 border-dashed border-slate-100 text-slate-400 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all group font-black text-xs uppercase tracking-widest cursor-pointer"
-                >
-                  <ShieldAlert size={18} className="group-hover:animate-pulse" />
-                  Login as an Admin
-                </button>
-              </div>
             </>
           )}
+
+          <div className="mt-12 space-y-8">
+            <p className="text-center text-sm font-medium text-slate-500">
+              Belum terdaftar?{" "}
+              <Link
+                href="/register"
+                className="font-black text-secondary hover:underline ml-1"
+              >
+                Buat Akun Gratis
+              </Link>
+            </p>
+
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-100"></div></div>
+              <div className="relative flex justify-center text-[10px] uppercase"><span className="bg-white px-4 text-slate-300 font-black tracking-[0.3em]">Administrative Access Only</span></div>
+            </div>
+
+            <button 
+              onClick={() =>
+                isDemoMode ? router.push("/admin/login") : setShowPinModal(true)
+              }
+              className="flex items-center justify-center gap-3 w-full py-4 rounded-[1.25rem] border-2 border-dashed border-slate-100 text-slate-400 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all group font-black text-xs uppercase tracking-widest cursor-pointer"
+            >
+              <ShieldAlert size={18} className="group-hover:animate-pulse" />
+              Login as an Admin
+            </button>
+          </div>
         </div>
       </div>
 
