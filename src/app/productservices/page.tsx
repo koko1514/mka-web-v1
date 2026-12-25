@@ -1,7 +1,6 @@
 import ProductCard from "@/components/Fragments/ProductCard";
 import Header from "@/components/Layouts/Header";
 import LatestProduct from "@/components/Layouts/LatestProduct";
-import Testimonial from "@/components/Layouts/Testimonial";
 import GSAPWrapper from "@/components/Fragments/GSAPWrapper";
 
 const ProductServices = () => {
@@ -31,10 +30,6 @@ const ProductServices = () => {
 
       <div className="gsap-animate">
         <LatestProduct />
-      </div>
-
-      <div className="gsap-animate">
-        <Testimonial />
       </div>
     </GSAPWrapper>
   );

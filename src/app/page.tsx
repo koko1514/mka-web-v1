@@ -4,8 +4,6 @@ import Hero from "@/components/Layouts/Hero";
 import Statistic from "@/components/Layouts/Statistic";
 import Image from "next/image";
 import HomeCard from "@/components/Fragments/HomeCard";
-import Partner from "@/components/Fragments/Partner";
-import { ArrowRight } from "lucide-react";
 import GSAPWrapper from "@/components/Fragments/GSAPWrapper";
 
 const Home = () => {
@@ -111,28 +109,6 @@ const Home = () => {
               description="Comprehensive solutions for manufacturers. State-of-the-art technology and dedicated support for optimal output."
             />
           </div>
-        </div>
-      </section>
-
-      <section className="relative py-16 pb-25">
-        <div className="absolute top-0 left-0 w-full h-50 bg-bgsec clip-top-left-triangle z-0"></div>
-
-        <div className="relative container mx-auto px-6 text-center z-10 gsap-animate">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-            Our trusted partners and industry references
-          </h2>
-          <p className="text-gray-500 mb-4">
-            Explore how our experience in manufacturing enhances your business
-            operations.
-          </p>
-          <a
-            href="#success-stories"
-            className="text-primary font-medium hover:underline inline-flex items-center mb-10"
-          >
-            Explore our success stories
-            <ArrowRight className="ml-2 w-4 h-4" />
-          </a>
-          <Partner />
         </div>
       </section>
     </GSAPWrapper>

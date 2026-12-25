@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, MessageCircle, FileText, Loader2, X, Maximize2, ShieldCheck, Zap, Construction, Award } from "lucide-react";
+import { ArrowLeft, FileText, Loader2, X, Maximize2, ShieldCheck, Zap, Construction, Award } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import GSAPWrapper from "@/components/Fragments/GSAPWrapper";
 import { Product } from "@/types/type";
@@ -238,15 +238,6 @@ const ProductDetail = () => {
 
                 {/* Call to Action */}
                 <div className="flex flex-col sm:flex-row gap-5">
-                  <a
-                    href={`https://wa.me/6285156864028?text=Halo MKA, saya tertarik dengan produk ${product.name}. Bisakah saya mendapatkan info lebih lanjut?`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-[1.5] bg-primary text-admin px-8 py-5 rounded-2xl font-black flex items-center justify-center gap-3 shadow-xl shadow-primary/20 hover:bg-white hover:text-primary transition-all transform hover:-translate-y-1 active:scale-95 border-2 border-transparent hover:border-primary"
-                  >
-                    <MessageCircle size={24} />
-                    INQUIRE VIA WHATSAPP
-                  </a>
                   <Link
                     href={`/contactus?subject=Tanya produk: ${product.name}&question=Halo MKA, saya tertarik dengan produk ${product.name}. Bisakah saya mendapatkan info lebih lanjut?`}
                     className="flex-1 bg-admin text-white px-8 py-5 rounded-2xl font-black flex items-center justify-center gap-3 shadow-xl shadow-admin/20 hover:bg-secondary transition-all transform hover:-translate-y-1 active:scale-95"
