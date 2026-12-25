@@ -23,6 +23,9 @@ const disableNavFootPaths = [
   "/profile",
 ];
 
+const SITE_DESCRIPTION =
+  "Student project demo: a company website and ERP built with Next.js and Odoo 18. Sample data, changes are not saved.";
+
 const latoFont = Lato({
   variable: "--font-lato",
   subsets: ["latin"],
@@ -46,6 +49,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <title>ERP Web System for a Truck Body Manufacturer (Demo)</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:title"
+          content="ERP Web System for a Truck Body Manufacturer (Demo)"
+        />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta
+          property="og:image"
+          content="https://mka-web-v1.vercel.app/assets/preview.jpg"
+        />
         <link rel="icon" href="/assets/LogoMKA.svg" />
       </head>
       <body
