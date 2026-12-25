@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Briefcase, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import { useRouter } from "next/navigation";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -21,6 +22,12 @@ export default function ProjectsPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(projects, (item) => [
+    item.name,
+    item.mo_name,
+    item.partner_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -56,6 +63,8 @@ export default function ProjectsPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nama proyek..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -93,8 +102,8 @@ export default function ProjectsPage() {
                         Memuat data proyek...
                       </td>
                     </tr>
-                  ) : projects.length > 0 ? (
-                    projects.map((project) => (
+                  ) : found.length > 0 ? (
+                    found.map((project) => (
                       <tr 
                         key={project.id} 
                         className="hover:bg-slate-50 cursor-pointer transition-colors group"
@@ -134,7 +143,7 @@ export default function ProjectsPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada proyek yang berjalan.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada proyek yang berjalan."}
                       </td>
                     </tr>
                   )}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Clock, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { Timesheet } from "@/types/type";
@@ -26,6 +27,13 @@ export default function TimesheetsPage() {
     const minutes = Math.round((decimalHours - hours) * 60);
     return `${hours}j ${minutes}m`;
   };
+
+  const { query, setQuery, found } = useSearch(timesheets, (item) => [
+    item.name,
+    item.employee_id,
+    item.project_id,
+    item.task_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -60,6 +68,8 @@ export default function TimesheetsPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari deskripsi kerja..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -97,8 +107,8 @@ export default function TimesheetsPage() {
                         Memuat log jam kerja...
                       </td>
                     </tr>
-                  ) : timesheets.length > 0 ? (
-                    timesheets.map((ts) => (
+                  ) : found.length > 0 ? (
+                    found.map((ts) => (
                       <tr key={ts.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 text-slate-600">
                           {ts.date
@@ -142,7 +152,7 @@ export default function TimesheetsPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada catatan jam kerja teknisi.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada catatan jam kerja teknisi."}
                       </td>
                     </tr>
                   )}

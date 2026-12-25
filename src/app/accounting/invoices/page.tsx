@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { FileSpreadsheet, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import { useRouter } from "next/navigation";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -21,6 +22,11 @@ export default function CustomerInvoicesPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(invoices, (item) => [
+    item.name,
+    item.partner_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -57,6 +63,8 @@ export default function CustomerInvoicesPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nomor Invoice (INV/)..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -97,8 +105,8 @@ export default function CustomerInvoicesPage() {
                         Memuat data akuntansi...
                       </td>
                     </tr>
-                  ) : invoices.length > 0 ? (
-                    invoices.map((inv) => (
+                  ) : found.length > 0 ? (
+                    found.map((inv) => (
                       <tr 
                         key={inv.id} 
                         className="hover:bg-slate-100 cursor-pointer transition-colors group"
@@ -157,7 +165,7 @@ export default function CustomerInvoicesPage() {
                         colSpan={6}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada tagihan pelanggan.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada tagihan pelanggan."}
                       </td>
                     </tr>
                   )}

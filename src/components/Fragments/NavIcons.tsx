@@ -2,17 +2,20 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { FaMoon, FaSearch, FaUser, FaPhone, FaAngleDown } from "react-icons/fa";
+import { FaMoon, FaSun, FaSearch, FaUser, FaPhone, FaAngleDown } from "react-icons/fa";
 import { FC } from "react";
+import { useDarkMode } from "@/hooks/use-dark-mode";
 
 type NavIconsProps = {
   isMobile?: boolean;
+  onSearch: () => void;
 };
 
-const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
+const NavIcons: FC<NavIconsProps> = ({ isMobile = false, onSearch }) => {
+  const { isDark, toggle } = useDarkMode();
   const [isLoggedIn, setIsLoggedIn] = useState(false); // Awalnya false untuk menunjukkan flow sign in
   const [userName, setUserName] = useState("");
-  const [userRole, setUserRole] = useState("Customer");
+  const [isStaff, setIsStaff] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   useEffect(() => {
@@ -20,13 +23,11 @@ const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
     if (loggedIn !== null) {
       setIsLoggedIn(loggedIn === "true");
       setUserName(localStorage.getItem("adminName") || localStorage.getItem("userName") || "User");
-      setUserRole(localStorage.getItem("adminRole") || localStorage.getItem("userRole") || "Customer");
+      setIsStaff(Boolean(localStorage.getItem("adminName")));
     }
   }, []);
 
   const UserPill = () => {
-    const dashboardPath = userRole === "Administrator" ? "/admin/dashboard" : "/profile";
-    
     return (
       <div className="relative">
         {isLoggedIn ? (
@@ -51,7 +52,7 @@ const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
         {/* Dropdown Menu */}
         {isLoggedIn && isDropdownOpen && (
           <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-xl py-2 z-[999]">
-            {userRole === "Administrator" ? (
+            {isStaff ? (
               <Link 
                 href="/admin/dashboard" 
                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors font-bold"
@@ -96,19 +97,29 @@ const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
       <div className="flex flex-col space-y-4 justify-center items-center">
         {/* Bagian atas: Moon + Search tetap horizontal */}
         <div className="flex items-center space-x-2">
-          <button className="bg-gray-200 hover:text-primary text-black p-3 rounded-full">
-            <FaMoon />
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={isDark ? "Use light mode" : "Use dark mode"}
+            className="bg-gray-200 hover:text-primary text-black p-3 rounded-full"
+            >
+            {isDark ? <FaSun /> : <FaMoon />}
           </button>
-          <button className="bg-gray-200 hover:text-primary text-black p-3 rounded-full">
+          <button
+            type="button"
+            onClick={onSearch}
+            aria-label="Search"
+            className="bg-gray-200 hover:text-primary text-black p-3 rounded-full"
+            >
             <FaSearch />
           </button>
         </div>
 
         {/* Bagian bawah: Phone dan User jadi vertical */}
-        <button className="flex items-center space-x-2 hover:text-primary p-2">
+        <div className="flex items-center space-x-2 p-2">
           <FaPhone />
           <span className="text-sm">0812-3456-7890</span>
-        </button>
+        </div>
         
         <div className="w-full">
           <UserPill />
@@ -120,16 +131,26 @@ const NavIcons: FC<NavIconsProps> = ({ isMobile = false }) => {
   // Default (desktop)
   return (
     <div className="font-lato flex items-center space-x-1 md:space-x-2 xl:space-x-2 text-admin">
-      <button className="bg-gray-200 hover:text-primary text-black p-3 rounded-full">
-        <FaMoon />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={isDark ? "Use light mode" : "Use dark mode"}
+        className="bg-gray-200 hover:text-primary text-black p-3 rounded-full"
+        >
+        {isDark ? <FaSun /> : <FaMoon />}
       </button>
-      <button className="bg-gray-200 hover:text-primary text-black p-3 rounded-full">
+      <button
+        type="button"
+        onClick={onSearch}
+        aria-label="Search"
+        className="bg-gray-200 hover:text-primary text-black p-3 rounded-full"
+        >
         <FaSearch />
       </button>
-      <button className="flex items-center space-x-2 hover:text-primary p-2">
+      <div className="flex items-center space-x-2 p-2">
         <FaPhone />
         <span className="text-sm hidden lg:inline">0812-3456-7890</span>
-      </button>
+      </div>
 
       <UserPill />
     </div>

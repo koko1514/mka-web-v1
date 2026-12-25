@@ -6,12 +6,20 @@ import NavMenu from "@/components/Fragments/NavMenu";
 import NavIcons from "@/components/Fragments/NavIcons";
 import { Button } from "@/components/Elements/Button";
 import Link from "next/link";
+import SiteSearch from "@/components/Fragments/SiteSearch";
 import { AlignRight, X } from "lucide-react";
 
 const Navbar = () => {
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false); // toggle hamburger
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const openSearch = () => {
+    setMenuOpen(false);
+    setSearchOpen(true);
+  };
 
   const controlNavbar = useCallback(() => {
     if (typeof window !== "undefined") {
@@ -57,7 +65,7 @@ const Navbar = () => {
 
       {/* Desktop Right Side */}
       <div className="hidden md:flex items-center space-x-1 md:space-x-2 lg:space-x-2">
-        <NavIcons />
+        <NavIcons onSearch={openSearch} />
         <Button asChild>
           <Link href="/contactus">Contact Us</Link>
         </Button>
@@ -75,12 +83,13 @@ const Navbar = () => {
       {menuOpen && (
         <div className="absolute top-16 left-0 w-full bg-white shadow-md rounded-xl p-4 flex flex-col space-y-4 md:hidden">
           <NavMenu isMobile onClick={() => setMenuOpen(false)} />
-          <NavIcons isMobile />
+          <NavIcons isMobile onSearch={openSearch} />
           <Button asChild>
             <Link href="/contactus">Contact Us</Link>
           </Button>
         </div>
       )}
+      {searchOpen && <SiteSearch onClose={closeSearch} />}
     </nav>
   );
 };

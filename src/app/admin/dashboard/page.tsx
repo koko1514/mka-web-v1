@@ -25,7 +25,7 @@ const DashboardContent = () => {
   // Sync activeTab with query parameter on load
   useEffect(() => {
     const tab = searchParams.get("tab");
-    if (tab && fioriMenuData[tab]) {
+    if (tab && (tab === "Overview" || fioriMenuData[tab])) {
       setActiveTab(tab);
     }
   }, [searchParams]);
@@ -108,6 +108,12 @@ const DashboardContent = () => {
     }
   }, [router, toast, activeTab]);
 
+  // Hitung persentase untuk Donut Chart
+  const totalPie = pieData.reduce((sum, item) => sum + item.value, 0);
+  const doneValue = pieData.find((p) => p.name === "Selesai")?.value || 0;
+  const percentage =
+    totalPie === 0 ? 0 : Math.round((doneValue / totalPie) * 100);
+
   const salesKpis = [
     {
       title: "Revenue",
@@ -128,20 +134,15 @@ const DashboardContent = () => {
       icon: Activity,
     },
     {
-      title: "Gross Profit",
-      subtitle: "Margin Unit",
-      value: "15%", // Anda bisa update ini juga ke depannya jika butuh
+      title: "Production Completion",
+      subtitle: "Produksi Selesai",
+      value: `${percentage}%`,
       icon: TrendingUp,
     },
   ];
 
   const activeMenuCards = fioriMenuData[activeTab] || [];
 
-  // Hitung persentase untuk Donut Chart
-  const totalPie = pieData.reduce((sum, item) => sum + item.value, 0);
-  const doneValue = pieData.find((p) => p.name === "Selesai")?.value || 0;
-  const percentage =
-    totalPie === 0 ? 0 : Math.round((doneValue / totalPie) * 100);
 
   return (
     <div className="flex flex-col h-screen bg-bgsec">

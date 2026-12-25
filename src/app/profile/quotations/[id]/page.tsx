@@ -47,7 +47,7 @@ export default function CustomerQuotationDetailPage({
 
       if (res.ok) {
         alert("Terima kasih! Penawaran telah berhasil Anda konfirmasi.");
-        router.push("/profile?tab=order"); // Redirect ke tab order
+        router.push("/profile?tab=so");
       } else {
         alert("Gagal konfirmasi: " + data.error);
       }

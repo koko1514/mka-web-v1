@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Activity, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { Workcenter } from "@/types/type";
@@ -19,6 +20,11 @@ export default function WorkCentersPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(workcenters, (item) => [
+    item.name,
+    item.code,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -54,6 +60,8 @@ export default function WorkCentersPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari stasiun kerja..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -88,8 +96,8 @@ export default function WorkCentersPage() {
                         Memuat data stasiun kerja...
                       </td>
                     </tr>
-                  ) : workcenters.length > 0 ? (
-                    workcenters.map((wc) => (
+                  ) : found.length > 0 ? (
+                    found.map((wc) => (
                       <tr key={wc.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 font-mono text-xs text-slate-500">
                           {wc.code || "-"}
@@ -111,7 +119,7 @@ export default function WorkCentersPage() {
                         colSpan={4}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada stasiun kerja.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada stasiun kerja."}
                       </td>
                     </tr>
                   )}

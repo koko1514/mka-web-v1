@@ -17,6 +17,7 @@ const ContactFormContent = () => {
   const defaultQuestion = searchParams.get("question") || "";
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [userData, setUserData] = useState({
     name: "",
@@ -46,6 +47,7 @@ const ContactFormContent = () => {
     }
 
     setStatus("submitting");
+    setErrorMessage("");
 
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
@@ -62,6 +64,8 @@ const ContactFormContent = () => {
       if (response.ok) {
         setStatus("success");
       } else {
+        const result = await response.json().catch(() => null);
+        setErrorMessage(result?.error || "");
         setStatus("error");
       }
     } catch (err) {
@@ -148,7 +152,7 @@ const ContactFormContent = () => {
       {status === "error" && (
         <div className="flex items-center gap-2 text-red-500 mb-4 font-bold text-sm bg-red-50 p-3 rounded-xl border border-red-100">
           <AlertCircle size={18} />
-          Terjadi kesalahan. Silakan coba lagi nanti.
+          {errorMessage || "Terjadi kesalahan. Silakan coba lagi nanti."}
         </div>
       )}
 

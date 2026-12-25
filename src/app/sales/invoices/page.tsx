@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Receipt, ArrowLeft, Search, Plus, FileSpreadsheet } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import { useRouter } from "next/navigation";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -21,6 +22,11 @@ export default function SalesInvoicesPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(invoices, (item) => [
+    item.name,
+    item.partner_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -53,6 +59,8 @@ export default function SalesInvoicesPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nomor Invoice (INV/)..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -93,8 +101,8 @@ export default function SalesInvoicesPage() {
                         Memuat data Odoo...
                       </td>
                     </tr>
-                  ) : invoices.length > 0 ? (
-                    invoices.map((inv) => (
+                  ) : found.length > 0 ? (
+                    found.map((inv) => (
                       <tr 
                         key={inv.id} 
                         className="hover:bg-slate-100 cursor-pointer transition-colors group"
@@ -162,7 +170,7 @@ export default function SalesInvoicesPage() {
                         colSpan={6}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada data Invoice.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada data Invoice."}
                       </td>
                     </tr>
                   )}

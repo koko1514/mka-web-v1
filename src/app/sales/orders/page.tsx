@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ShoppingCart, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import { useRouter } from "next/navigation";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -46,6 +47,11 @@ export default function SalesOrdersPage() {
     fetchOrders();
   }, []);
 
+  const { query, setQuery, found } = useSearch(orders, (item) => [
+    item.name,
+    item.partner_id,
+  ]);
+
   return (
     <div className="flex flex-col h-screen bg-slate-50">
       <DashboardHeader />
@@ -82,6 +88,8 @@ export default function SalesOrdersPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nomor SPK..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -119,8 +127,8 @@ export default function SalesOrdersPage() {
                         Memuat data Odoo...
                       </td>
                     </tr>
-                  ) : orders.length > 0 ? (
-                    orders.map((o) => (
+                  ) : found.length > 0 ? (
+                    found.map((o) => (
                       <tr 
                         key={o.id} 
                         className="hover:bg-slate-50 cursor-pointer group"
@@ -153,7 +161,7 @@ export default function SalesOrdersPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada Sales Order aktif.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada Sales Order aktif."}
                       </td>
                     </tr>
                   )}

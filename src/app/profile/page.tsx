@@ -6,9 +6,10 @@ import { FileText, ShoppingBag, Truck, Star, CheckCircle, MessageSquare, X, Arro
 import { Button } from "@/components/Elements/Button";
 import { Input } from "@/components/Elements/Input";
 import { Label } from "@/components/Elements/Label";
+import { useToast } from "@/hooks/use-toast";
 import { Quotation, SalesOrder, CustomerProgress, Invoice } from "@/types/type";
 
-// Data will be fetched from Odoo API
+const TABS = ["quotation", "so", "progress", "invoice"];
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState("quotation");
@@ -24,8 +25,13 @@ export default function ProfilePage() {
   const [progress, setProgress] = useState<CustomerProgress[]>([]);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isSending, setIsSending] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (tab && TABS.includes(tab)) setActiveTab(tab);
+
     const storedName = localStorage.getItem("userName");
     const partnerId = localStorage.getItem("partnerId");
 
@@ -65,13 +71,31 @@ export default function ProfilePage() {
     setReviewModalOpen(true);
   };
 
-  const handleSubmitReview = (e: React.FormEvent) => {
+  const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Di sini logika submit review ke backend
-    alert(`Review untuk ${selectedSO} berhasil dikirim!\nRating: ${rating}\nKomentar: ${reviewText}`);
-    setReviewModalOpen(false);
-    setReviewText("");
-    setRating(5);
+    setIsSending(true);
+    try {
+      const res = await fetch("/api/customer/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: selectedSO, rating, comment: reviewText }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+
+      toast({ title: `Penilaian untuk ${selectedSO} terkirim` });
+      setReviewModalOpen(false);
+      setReviewText("");
+      setRating(5);
+    } catch (error) {
+      toast({
+        title: "Penilaian tidak tersimpan",
+        description: error instanceof Error ? error.message : undefined,
+        variant: "destructive",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -394,9 +418,10 @@ export default function ProfilePage() {
                 </Button>
                 <Button 
                   type="submit" 
+                  disabled={isSending}
                   className="flex-1 bg-admin text-white hover:bg-slate-800 rounded-xl"
                 >
-                  Kirim Penilaian
+                  {isSending ? "Mengirim..." : "Kirim Penilaian"}
                 </Button>
               </div>
             </form>

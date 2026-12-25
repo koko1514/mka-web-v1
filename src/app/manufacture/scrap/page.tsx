@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PackageX, ArrowLeft, Plus, Search } from "lucide-react";
+import { PackageX, ArrowLeft, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { Scrap } from "@/types/type";
@@ -19,6 +20,11 @@ export default function ScrapPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(scraps, (item) => [
+    item.name,
+    item.product_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -42,9 +48,6 @@ export default function ScrapPage() {
                 Scrap Management (Barang Rusak)
               </h1>
             </div>
-            <button className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 font-medium">
-              <Plus className="w-4 h-4" /> Catat Barang Rusak
-            </button>
           </div>
 
           {/* Tabel Data */}
@@ -54,6 +57,8 @@ export default function ScrapPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari referensi (SP/)..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -91,8 +96,8 @@ export default function ScrapPage() {
                         Memuat data scrap...
                       </td>
                     </tr>
-                  ) : scraps.length > 0 ? (
-                    scraps.map((scrap) => (
+                  ) : found.length > 0 ? (
+                    found.map((scrap) => (
                       <tr key={scrap.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 font-bold text-slate-800">
                           {scrap.name}
@@ -136,7 +141,7 @@ export default function ScrapPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Pabrik aman! Belum ada barang rusak atau sisa.
+                        {query ? "Tidak ada data yang cocok." : "Pabrik aman! Belum ada barang rusak atau sisa."}
                       </td>
                     </tr>
                   )}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDownToLine, ArrowLeft, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { InboundItem } from "@/types/type";
@@ -19,6 +20,12 @@ export default function InboundPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(inbound, (item) => [
+    item.name,
+    item.partner_id,
+    item.origin,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -51,6 +58,8 @@ export default function InboundPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari referensi (WH/IN/...)"
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -88,8 +97,8 @@ export default function InboundPage() {
                         Memuat data penerimaan...
                       </td>
                     </tr>
-                  ) : inbound.length > 0 ? (
-                    inbound.map((item) => (
+                  ) : found.length > 0 ? (
+                    found.map((item) => (
                       <tr key={item.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 font-bold text-slate-800">
                           {item.name}
@@ -138,7 +147,7 @@ export default function InboundPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada dokumen penerimaan barang.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada dokumen penerimaan barang."}
                       </td>
                     </tr>
                   )}

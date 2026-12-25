@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { ProjectTask } from "@/types/type";
@@ -146,6 +147,11 @@ export default function TasksPage() {
     }
   };
 
+  const { query, setQuery, found } = useSearch(tasks, (item) => [
+    item.name,
+    item.project_id,
+  ]);
+
   return (
     <div className="flex flex-col h-screen bg-slate-50">
       <DashboardHeader />
@@ -182,6 +188,8 @@ export default function TasksPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nama tugas..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -224,8 +232,8 @@ export default function TasksPage() {
                         Memuat data tugas...
                       </td>
                     </tr>
-                  ) : tasks.length > 0 ? (
-                    tasks.map((task) => (
+                  ) : found.length > 0 ? (
+                    found.map((task) => (
                       <tr key={task.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 font-bold text-slate-800">
                           {task.name}
@@ -288,7 +296,7 @@ export default function TasksPage() {
                         colSpan={6}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada tugas yang dibuat.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada tugas yang dibuat."}
                       </td>
                     </tr>
                   )}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Package, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { Product } from "@/types/type";
@@ -33,6 +34,11 @@ export default function MasterProductsPage() {
         return type;
     }
   };
+
+  const { query, setQuery, found } = useSearch(products, (item) => [
+    item.name,
+    item.default_code,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -66,6 +72,8 @@ export default function MasterProductsPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari nama atau kode produk..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -103,8 +111,8 @@ export default function MasterProductsPage() {
                         Memuat katalog Odoo...
                       </td>
                     </tr>
-                  ) : products.length > 0 ? (
-                    products.map((p) => (
+                  ) : found.length > 0 ? (
+                    found.map((p) => (
                       <tr key={p.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 font-mono text-xs text-slate-500">
                           {p.default_code || `PRD-${p.id.toString().padStart(4, "0")}`}
@@ -131,7 +139,7 @@ export default function MasterProductsPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada data produk.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada data produk."}
                       </td>
                     </tr>
                   )}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ClipboardList, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { BoM } from "@/types/type";
@@ -19,6 +20,11 @@ export default function BoMPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(boms, (item) => [
+    item.product_tmpl_id,
+    item.code,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -52,6 +58,8 @@ export default function BoMPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari produk jadi..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -86,8 +94,8 @@ export default function BoMPage() {
                         Memuat resep produksi...
                       </td>
                     </tr>
-                  ) : boms.length > 0 ? (
-                    boms.map((bom) => (
+                  ) : found.length > 0 ? (
+                    found.map((bom) => (
                       <tr key={bom.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 font-bold text-slate-800">
                           {Array.isArray(bom.product_tmpl_id)
@@ -121,7 +129,7 @@ export default function BoMPage() {
                         colSpan={4}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada Bill of Materials.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada Bill of Materials."}
                       </td>
                     </tr>
                   )}

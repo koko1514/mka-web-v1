@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import {
   Landmark,
   ArrowLeft,
-  Plus,
   Search,
   ArrowDownRight,
   ArrowUpRight,
 } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { Payment } from "@/types/type";
@@ -26,6 +26,11 @@ export default function BankAndCashPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(payments, (item) => [
+    item.name,
+    item.partner_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -49,9 +54,6 @@ export default function BankAndCashPage() {
                 Bank & Cash (Buku Kasir)
               </h1>
             </div>
-            <button className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 font-medium">
-              <Plus className="w-4 h-4" /> Catat Pembayaran Manual
-            </button>
           </div>
 
           {/* Tabel Data */}
@@ -61,6 +63,8 @@ export default function BankAndCashPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari referensi (PBNK/PCASH)..."
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -101,8 +105,8 @@ export default function BankAndCashPage() {
                         Memuat mutasi kas & bank...
                       </td>
                     </tr>
-                  ) : payments.length > 0 ? (
-                    payments.map((pay) => (
+                  ) : found.length > 0 ? (
+                    found.map((pay) => (
                       <tr key={pay.id} className="hover:bg-slate-50">
                         <td className="px-6 py-4 text-slate-600">
                           {pay.date
@@ -161,7 +165,7 @@ export default function BankAndCashPage() {
                         colSpan={6}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada transaksi keluar/masuk.
+                        {query ? "Tidak ada data yang cocok." : "Belum ada transaksi keluar/masuk."}
                       </td>
                     </tr>
                   )}

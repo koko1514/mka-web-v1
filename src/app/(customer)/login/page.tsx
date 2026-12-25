@@ -170,7 +170,18 @@ const CustomerLoginContent = () => {
                     <Label htmlFor="password" className="text-admin font-black text-xs uppercase tracking-[0.2em]">
                       Password
                     </Label>
-                    <Link href="#" className="text-xs text-primary font-black hover:underline tracking-tighter">Forgot Password?</Link>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        toast({
+                          title: "Lupa password?",
+                          description: "Hubungi admin untuk mengatur ulang password Anda.",
+                        })
+                      }
+                      className="text-xs text-primary font-black hover:underline tracking-tighter cursor-pointer"
+                    >
+                      Forgot Password?
+                    </button>
                   </div>
                   <Input
                     id="password"

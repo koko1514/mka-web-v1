@@ -5,6 +5,10 @@
   --color-secondary: #1aa179;
   --color-bgsec: #f3f8f7;
   --color-admin: #023C2D;
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-destructive: #b91c1c;
+  --color-destructive-foreground: #ffffff;
   --font-lato: var(--font-lato);
   --breakpoint-lg: 1200px;
   --breakpoint-md: 1000px;
@@ -57,3 +61,23 @@
 .fade-blink {
   animation: fadeBlink 3s ease-in-out infinite;
 }
+
+/* Mode gelap untuk halaman pelanggan (Home, About, Produk, Contact). */
+body.dark {
+  color-scheme: dark;
+  color: #e6f2ee;
+}
+body.dark,
+.dark .bg-white { background-color: #10211b; }
+.dark .bg-bgsec { background-color: #0a1612; }
+.dark .bg-gray-200,
+.dark .bg-gray-100,
+.dark .bg-gray-50,
+.dark .bg-slate-50 { background-color: #1f3830; }
+.dark .text-black,
+.dark .text-admin,
+.dark :is(.text-gray-900, .text-gray-800, .text-slate-800) { color: #e6f2ee; }
+.dark :is(.text-gray-700, .text-gray-600, .text-gray-500, .text-gray-400) { color: #a9c2b9; }
+.dark :is(.border-gray-200, .border-gray-300, .border-gray-400, .border-black) { border-color: #2f4d43; }
+.dark .bg-primary,
+.dark .bg-primary :is(.text-black, .text-admin) { color: #023c2d; }

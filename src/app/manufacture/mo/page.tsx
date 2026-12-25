@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Wrench, ArrowLeft, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { useSearch } from "@/hooks/use-search";
 import { useRouter } from "next/navigation";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
@@ -21,6 +22,11 @@ export default function ManufacturingOrdersPage() {
         setLoading(false);
       });
   }, []);
+
+  const { query, setQuery, found } = useSearch(orders, (item) => [
+    item.name,
+    item.product_id,
+  ]);
 
   return (
     <div className="flex flex-col h-screen bg-slate-50">
@@ -56,6 +62,8 @@ export default function ManufacturingOrdersPage() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
                   placeholder="Cari referensi MO (WH/MO/...)"
                   className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
@@ -93,8 +101,8 @@ export default function ManufacturingOrdersPage() {
                         Memuat perintah kerja...
                       </td>
                     </tr>
-                  ) : orders.length > 0 ? (
-                    orders.map((order) => (
+                  ) : found.length > 0 ? (
+                    found.map((order) => (
                       <tr 
                         key={order.id} 
                         className="hover:bg-slate-50 cursor-pointer group"
@@ -149,7 +157,7 @@ export default function ManufacturingOrdersPage() {
                         colSpan={5}
                         className="text-center py-8 text-slate-500"
                       >
-                        Belum ada perintah kerja (MO).
+                        {query ? "Tidak ada data yang cocok." : "Belum ada perintah kerja (MO)."}
                       </td>
                     </tr>
                   )}

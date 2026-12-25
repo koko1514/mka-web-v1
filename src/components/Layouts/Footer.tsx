@@ -1,4 +1,3 @@
-import { FaFacebookF, FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
 import { FaPhone, FaEnvelope } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,20 +12,6 @@ const Footer = () => {
 
       {/* Konten Utama */}
       <div className="flex flex-col items-center justify-center text-center py-6 px-4 space-y-4 border-t-1 border-gray-400">
-        {/* Media Sosial */}
-
-        <div className="flex space-x-4">
-          <button className="cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-white text-[#3b5998] shadow-md hover:bg-gray-200 transition">
-            <FaFacebookF />
-          </button>
-          <button className="cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-white text-black shadow-md hover:bg-gray-200 transition">
-            <FaXTwitter />
-          </button>
-          <button className="cursor-pointer w-10 h-10 flex items-center justify-center rounded-full bg-white text-[#0e76a8] shadow-md hover:bg-gray-200 transition">
-            <FaLinkedinIn />
-          </button>
-        </div>
-
         {/* Alamat + Kontak */}
         <div>
           <p className="max-w-md mx-auto">
@@ -36,15 +21,15 @@ const Footer = () => {
           <div className="flex justify-center items-center gap-7 mt-2">
             <span className="flex items-center gap-3">
               <FaPhone className="text-sm" />
-              <a href="#" className="text-primary hover:text-secondary">
+              <span>
                 0812 2222 8943
-              </a>
+              </span>
             </span>
             <span className="flex items-center gap-3">
               <FaEnvelope className="text-sm" />
-              <a href="#" className="text-primary hover:text-secondary">
+              <span>
                 info@ptmka.com
-              </a>
+              </span>
             </span>
           </div>
         </div>

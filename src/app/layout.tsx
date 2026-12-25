@@ -7,6 +7,7 @@ import Footer from "@/components/Layouts/Footer";
 import { usePathname } from "next/navigation";
 import { Toaster } from "@/components/Fragments/Toaster";
 import DemoBanner from "@/components/Elements/DemoBanner";
+import { useDarkMode } from "@/hooks/use-dark-mode";
 
 // Masukkan semua rute utama ERP Anda di sini
 const disableNavFootPaths = [
@@ -34,6 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+  const { isDark } = useDarkMode();
 
   // Ambil rute tanpa query string (usePathname sudah melakukan ini, tapi kita pastikan)
   // Logika baru: Cek apakah URL saat ini sama dengan atau diawali dengan path di daftar (untuk slug/anaknya)
@@ -47,7 +49,7 @@ export default function RootLayout({
         <link rel="icon" href="/assets/LogoMKA.svg" />
       </head>
       <body
-        className={`${latoFont.variable} bg-white antialiased`}
+        className={`${latoFont.variable} bg-white antialiased ${isDark && !hideNavFoot ? "dark" : ""}`}
         suppressHydrationWarning
       >
         <Toaster />

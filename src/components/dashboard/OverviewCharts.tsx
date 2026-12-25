@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   BarChart,
   Bar,
@@ -283,9 +284,12 @@ const OverviewCharts = ({
               )}
             </div>
 
-            <button className="w-full mt-6 bg-secondary text-white py-2.5 rounded-md text-sm font-medium hover:bg-secondary/90 transition-colors">
+            <Link
+              href="/manufacture/mo"
+              className="w-full mt-6 bg-secondary text-white py-2.5 rounded-md text-sm font-medium text-center hover:bg-secondary/90 transition-colors"
+            >
               Lihat Detail Manufaktur
-            </button>
+            </Link>
           </div>
         </div>
       </div>
