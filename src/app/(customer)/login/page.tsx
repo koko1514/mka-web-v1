@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import DemoLogin from "@/components/Fragments/DemoLogin";
+import { isDemoMode } from "@/lib/demo";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -140,83 +141,87 @@ const CustomerLoginContent = () => {
             </div>
           </div>
 
-          <DemoLogin />
+          {isDemoMode ? (
+            <DemoLogin />
+          ) : (
+            <>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-admin font-black text-xs uppercase tracking-[0.2em] ml-1">
+                    Email
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="nama@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="bg-slate-50/50 border-slate-200 rounded-[1.25rem] focus-visible:ring-primary h-14 px-5 text-lg font-medium"
+                  />
+                  {errors.email && (
+                    <p className="text-xs text-red-500 font-bold ml-1">{errors.email}</p>
+                  )}
+                </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-admin font-black text-xs uppercase tracking-[0.2em] ml-1">
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="nama@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="bg-slate-50/50 border-slate-200 rounded-[1.25rem] focus-visible:ring-primary h-14 px-5 text-lg font-medium"
-              />
-              {errors.email && (
-                <p className="text-xs text-red-500 font-bold ml-1">{errors.email}</p>
-              )}
-            </div>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center px-1">
+                    <Label htmlFor="password" className="text-admin font-black text-xs uppercase tracking-[0.2em]">
+                      Password
+                    </Label>
+                    <Link href="#" className="text-xs text-primary font-black hover:underline tracking-tighter">Forgot Password?</Link>
+                  </div>
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="bg-slate-50/50 border-slate-200 rounded-[1.25rem] focus-visible:ring-primary h-14 px-5 text-lg font-medium"
+                  />
+                  {errors.password && (
+                    <p className="text-xs text-red-500 font-bold ml-1">{errors.password}</p>
+                  )}
+                </div>
 
-            <div className="space-y-2">
-              <div className="flex justify-between items-center px-1">
-                <Label htmlFor="password" className="text-admin font-black text-xs uppercase tracking-[0.2em]">
-                  Password
-                </Label>
-                <Link href="#" className="text-xs text-primary font-black hover:underline tracking-tighter">Forgot Password?</Link>
+                <Button
+                  type="submit"
+                  className="w-full h-14 bg-primary hover:bg-secondary text-admin font-black text-xl tracking-wide transition-all shadow-[0_10px_20px_-5px_rgba(0,229,160,0.4)] rounded-[1.25rem] mt-4 active:scale-[0.98]"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <Loader2 className="h-7 w-7 animate-spin" />
+                  ) : (
+                    "LOGIN"
+                  )}
+                </Button>
+              </form>
+
+              <div className="mt-12 space-y-8">
+                <p className="text-center text-sm font-medium text-slate-500">
+                  Belum terdaftar?{" "}
+                  <Link
+                    href="/register"
+                    className="font-black text-secondary hover:underline ml-1"
+                  >
+                    Buat Akun Gratis
+                  </Link>
+                </p>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-100"></div></div>
+                  <div className="relative flex justify-center text-[10px] uppercase"><span className="bg-white px-4 text-slate-300 font-black tracking-[0.3em]">Administrative Access Only</span></div>
+                </div>
+
+                <button 
+                  onClick={() => setShowPinModal(true)}
+                  className="flex items-center justify-center gap-3 w-full py-4 rounded-[1.25rem] border-2 border-dashed border-slate-100 text-slate-400 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all group font-black text-xs uppercase tracking-widest cursor-pointer"
+                >
+                  <ShieldAlert size={18} className="group-hover:animate-pulse" />
+                  Login as an Admin
+                </button>
               </div>
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="bg-slate-50/50 border-slate-200 rounded-[1.25rem] focus-visible:ring-primary h-14 px-5 text-lg font-medium"
-              />
-              {errors.password && (
-                <p className="text-xs text-red-500 font-bold ml-1">{errors.password}</p>
-              )}
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full h-14 bg-primary hover:bg-secondary text-admin font-black text-xl tracking-wide transition-all shadow-[0_10px_20px_-5px_rgba(0,229,160,0.4)] rounded-[1.25rem] mt-4 active:scale-[0.98]"
-              disabled={loading}
-            >
-              {loading ? (
-                <Loader2 className="h-7 w-7 animate-spin" />
-              ) : (
-                "LOGIN"
-              )}
-            </Button>
-          </form>
-
-          <div className="mt-12 space-y-8">
-            <p className="text-center text-sm font-medium text-slate-500">
-              Belum terdaftar?{" "}
-              <Link
-                href="/register"
-                className="font-black text-secondary hover:underline ml-1"
-              >
-                Buat Akun Gratis
-              </Link>
-            </p>
-
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-100"></div></div>
-              <div className="relative flex justify-center text-[10px] uppercase"><span className="bg-white px-4 text-slate-300 font-black tracking-[0.3em]">Administrative Access Only</span></div>
-            </div>
-
-            <button 
-              onClick={() => setShowPinModal(true)}
-              className="flex items-center justify-center gap-3 w-full py-4 rounded-[1.25rem] border-2 border-dashed border-slate-100 text-slate-400 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all group font-black text-xs uppercase tracking-widest cursor-pointer"
-            >
-              <ShieldAlert size={18} className="group-hover:animate-pulse" />
-              Login as an Admin
-            </button>
-          </div>
+            </>
+          )}
         </div>
       </div>
 

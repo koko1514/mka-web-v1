@@ -4,8 +4,6 @@ import { DEMO_MESSAGE, isDemoMode } from "@/lib/demo";
 import { getSession } from "@/lib/session";
 
 const DEMO_ALLOWED_POST = [
-  "/api/auth/admin-login",
-  "/api/auth/customer-login",
   "/api/auth/demo-login",
   "/api/auth/logout",
 ];

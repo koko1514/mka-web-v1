@@ -10,6 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/Elements/Button";
 import AuthSidePanel from "@/components/Fragments/AuthSidePanel";
 import DemoLogin from "@/components/Fragments/DemoLogin";
+import { isDemoMode } from "@/lib/demo";
 
 const Login = () => {
   const router = useRouter();
@@ -102,67 +103,73 @@ const Login = () => {
               Masuk ke akun Anda
             </h1>
             <p className="mt-2 text-muted-foreground">
-              Masukkan email dan password untuk melanjutkan.
+              {isDemoMode
+                ? "Pilih cara mencoba demo ini."
+                : "Masukkan email dan password untuk melanjutkan."}
             </p>
           </div>
 
-          <DemoLogin />
+          {isDemoMode ? (
+            <DemoLogin />
+          ) : (
+            <>
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-slate-700 font-semibold">
+                    Email
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="nama@perusahaan.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className={`bg-slate-50 border-gray-300 focus-visible:ring-primary ${errors.email ? "border-red-500 focus-visible:ring-red-500" : ""}`}
+                  />
+                  {errors.email && (
+                    <p className="text-sm text-red-500">{errors.email}</p>
+                  )}
+                </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-slate-700 font-semibold">
-                Email
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                autoComplete="email"
-                placeholder="nama@perusahaan.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className={`bg-slate-50 border-gray-300 focus-visible:ring-primary ${errors.email ? "border-red-500 focus-visible:ring-red-500" : ""}`}
-              />
-              {errors.email && (
-                <p className="text-sm text-red-500">{errors.email}</p>
-              )}
-            </div>
+                <div className="space-y-2">
+                  <Label
+                    htmlFor="password"
+                    className="text-slate-700 font-semibold"
+                  >
+                    Password
+                  </Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className={`bg-white border-gray-300 focus-visible:ring-primary ${errors.password ? "border-red-500 focus-visible:ring-red-500" : ""}`}
+                  />
+                  {errors.password && (
+                    <p className="text-sm text-red-500">{errors.password}</p>
+                  )}
+                </div>
 
-            <div className="space-y-2">
-              <Label
-                htmlFor="password"
-                className="text-slate-700 font-semibold"
-              >
-                Password
-              </Label>
-              <Input
-                id="password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className={`bg-white border-gray-300 focus-visible:ring-primary ${errors.password ? "border-red-500 focus-visible:ring-red-500" : ""}`}
-              />
-              {errors.password && (
-                <p className="text-sm text-red-500">{errors.password}</p>
-              )}
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full h-11 bg-primary hover:bg-secondary text-white font-medium"
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Memproses...
-                </>
-              ) : (
-                "Login"
-              )}
-            </Button>
-          </form>
+                <Button
+                  type="submit"
+                  className="w-full h-11 bg-primary hover:bg-secondary text-white font-medium"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Memproses...
+                    </>
+                  ) : (
+                    "Login"
+                  )}
+                </Button>
+              </form>
+            </>
+          )}
 
         </div>
       </div>

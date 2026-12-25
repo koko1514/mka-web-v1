@@ -1,5 +1,6 @@
 import Odoo from "odoo-xmlrpc";
 import { DEMO_MESSAGE, isDemoMode } from "@/lib/demo";
+import { readDemoData, recordCall } from "@/lib/demo-data";
 
 const READ_METHODS = [
   "read",
@@ -9,19 +10,18 @@ const READ_METHODS = [
   "search_read",
 ];
 
-const odoo = new Odoo({
-  url: process.env.ODOO_URL,
-  port: parseInt(process.env.ODOO_PORT),
-  db: process.env.ODOO_DB,
-  username: process.env.ODOO_USERNAME,
-  password: process.env.ODOO_PASSWORD,
-});
-
 let connection = null;
 
 // Login ke Odoo cukup sekali, lalu sambungannya dipakai ulang.
 export const connectOdoo = () => {
   connection ??= new Promise((resolve, reject) => {
+    const odoo = new Odoo({
+      url: process.env.ODOO_URL,
+      port: parseInt(process.env.ODOO_PORT),
+      db: process.env.ODOO_DB,
+      username: process.env.ODOO_USERNAME,
+      password: process.env.ODOO_PASSWORD,
+    });
     odoo.connect(function (err) {
       if (err) {
         connection = null;
@@ -34,10 +34,18 @@ export const connectOdoo = () => {
   return connection;
 };
 
+// Situs demo memakai salinan data, jadi tidak membutuhkan server Odoo.
 export const executeOdoo = async (model, method, params) => {
-  if (isDemoMode && !READ_METHODS.includes(method)) {
-    throw new Error(DEMO_MESSAGE);
-  }
+  if (!isDemoMode) return callOdoo(model, method, params);
+  if (!READ_METHODS.includes(method)) throw new Error(DEMO_MESSAGE);
+  if (!process.env.ODOO_RECORD_FILE) return readDemoData(model, method, params);
+
+  const result = await callOdoo(model, method, params);
+  await recordCall(model, method, params, result);
+  return result;
+};
+
+const callOdoo = async (model, method, params) => {
   const odooInstance = await connectOdoo();
   return new Promise((resolve, reject) => {
     odooInstance.execute_kw(model, method, params, function (err, value) {

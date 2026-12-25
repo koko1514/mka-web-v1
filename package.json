@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "demo:save": "node --env-file=.env.local scripts/save-demo-data.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

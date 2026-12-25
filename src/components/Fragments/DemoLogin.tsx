@@ -61,7 +61,7 @@ const DemoLogin = () => {
   };
 
   return (
-    <div className="mb-8 space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+    <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-5">
       <p className="text-sm text-slate-600">
         Coba langsung tanpa email dan password.
       </p>
