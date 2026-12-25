@@ -138,7 +138,7 @@ const ProductDetail = () => {
                   }
                   alt={product.name}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-contain transition-transform duration-700 group-hover:scale-105"
                   priority
                 />
                 <div className="absolute top-4 left-4 bg-primary text-admin px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg z-10">
@@ -294,7 +294,7 @@ const ProductDetail = () => {
                               src={p.image_512 ? `data:image/png;base64,${p.image_512}` : "/assets/placeholder.png"}
                               alt={p.name}
                               fill
-                              className="object-cover group-hover:scale-105 transition-transform"
+                              className="object-contain group-hover:scale-105 transition-transform"
                             />
                           </div>
                           <div className="p-3">
